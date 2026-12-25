@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+:root {--line:#303744;--muted:#9AA6B5;--card:#191D25}
+html, body, [class*="css"], [data-testid="stAppViewContainer"] {font-family:'DM Sans',system-ui,sans-serif;}
+[data-testid="stAppViewContainer"] {background:#101318;}
+[data-testid="stHeader"] {background:transparent;}
+[data-testid="stToolbar"] {display:flex;}
+[data-testid="stSidebar"] {background:#191D25;border-right:1px solid #303744;}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap:.55rem;}
+[data-testid="stSidebar"] [role="radiogroup"] label {padding:8px 7px;border-radius:9px;margin:1px 0;}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {background:#1E2B3D;}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {background:#243955;color:#D6EAFF;}
+[data-testid="stSidebar"] [role="radiogroup"] label > div:first-child {display:none}
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {padding-top:1.1rem}
+.block-container {max-width:1580px;padding:2.7rem clamp(.9rem,2.6vw,2.4rem) 5rem;}
+[data-testid="stHorizontalBlock"] {gap:1rem;}
+[data-testid="stVerticalBlockBorderWrapper"] {border:1px solid var(--line);border-radius:16px;background:#191D25;box-shadow:0 5px 18px #00000015;}
+h1,h2,h3 {letter-spacing:-.025em;}
+h1 {font-size:1.9rem !important;font-weight:700!important;padding:0!important;}
+h2 {font-size:1.42rem!important;} h3 {font-size:1rem!important; font-weight:650!important;}
+[data-testid="stMarkdownContainer"] p {line-height:1.5;}
+[data-testid="stCaptionContainer"] {color:#92A0B4!important;}
+[data-testid="stMetric"] {background:transparent;border:none;padding:0;}
+[data-testid="stMetricValue"] {font-size:1.75rem;font-weight:600;}
+[data-testid="stMetricLabel"] {color:#A8B6CA;font-size:.83rem;}
+.stButton button, .stDownloadButton button {border-radius:10px;border:1px solid #35455A;background:#1B2A3D;color:#E0EBF9}
+.stButton button:hover,.stDownloadButton button:hover {border-color:#67B6FF;color:#BFE1FF;background:#263C55;}
+[data-baseweb="select"] > div {background:#192331;border-color:#314056;border-radius:10px;}
+div[data-testid="stDataFrame"] {border-radius:10px;overflow:hidden}
+.weather-hero {background:linear-gradient(155deg,#3276ca,#2857bd 67%,#304ca3);border:1px solid #639aff;border-radius:18px;padding:18px;min-width:0;box-shadow:0 8px 22px #10245255;}
+.eyebrow {color:#9FB0C5;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.weather-city {font-size:21px;font-weight:700;color:#ECF3FC;margin:5px 0;}
+.weather-now {display:flex;justify-content:space-between;align-items:center;gap:6px;margin:14px 0 8px;}
+.weather-temp {font-size:63px;line-height:1;letter-spacing:-.055em;font-weight:650;color:#F4F8FF;}
+.weather-icon {font-size:76px;line-height:1.1;filter:drop-shadow(0 7px 14px #0005)}
+.weather-condition {color:#B6C7DB;font-size:19px;margin-top:5px}
+.weather-divider {border-top:1px solid #35445A;margin:19px 0 13px;}
+.weather-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 10px}
+.weather-grid small,.widget small,.hour small {color:#96A7BD;font-size:11px}
+.weather-grid strong {display:block;color:#EDF3FA;font-size:15px;margin-top:2px;font-weight:600}
+.widget {background:#191D25;border:1px solid #303744;border-radius:13px;padding:15px 13px;min-height:88px;}
+.widget .big {font-size:23px;line-height:1.25;color:#ECF3FC;font-weight:650;margin:8px 0 5px;}
+.widget .hint {font-size:11px;color:#92A1B5;}
+.widget .icon {float:right;color:#7FB9EF;font-size:17px;}
+.hour-grid {display:grid;grid-template-columns:repeat(8,minmax(62px,1fr));gap:8px;overflow-x:auto;padding:4px 0 6px;}
+.hour {background:#222834;border:1px solid #2A394C;border-radius:12px;padding:12px 4px;text-align:center;min-width:62px}
+.hour .em {font-size:25px;margin:8px 0 5px;}
+.hour b {font-size:19px;color:#F0F5FC;display:block;}
+.hour .rain {font-size:11px;color:#75B9FF;margin-top:4px;}
+.day-row {display:grid;grid-template-columns:1.1fr .8fr 1.0fr .65fr;gap:9px;align-items:center;padding:6px 0;border-bottom:1px solid #2A3647;font-size:12px;}
+.day-row:last-child {border:0}.day-row .min {color:#93A6BD;}.day-row .rain {color:#7DBDFF;text-align:right}.day-row .day {color:#E4EDF7;font-weight:600;}
+.brand {display:flex;gap:10px;align-items:center;margin-bottom:9px}
+.brandmark {width:38px;height:38px;border-radius:12px;background:#27496F;color:#A5D7FF;display:flex;align-items:center;justify-content:center;font-size:24px;}
+.brand b {color:#F1F5FB;letter-spacing:-.02em;font-size:17px;}
+.brand small {display:block;font-size:10px;color:#8CA4C3;letter-spacing:.06em;}
+.status {color:#8DDBBA;font-size:12px;font-weight:600;background:#153127;border:1px solid #285444;border-radius:8px;padding:4px 8px;display:inline-block;}
+.legend {color:#8FA1B7;font-size:11px;}
+.summary {color:#C9D6E6;font-size:13px;line-height:1.65;}
+.summary li {margin:.4rem 0;}
+.st-key-mobile_nav {display:none;}
+@media(max-width:600px){.st-key-mobile_nav{display:block}.st-key-topbar [data-testid="stHorizontalBlock"]{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem!important}.st-key-topbar [data-testid="stColumn"]{width:auto!important;min-width:0!important}.st-key-topbar [data-testid="stColumn"]:nth-child(1),.st-key-topbar [data-testid="stColumn"]:nth-child(2){grid-column:1/-1}.st-key-topbar [data-testid="stColumn"]:nth-child(3){grid-column:span 2}}
+@media(max-width:900px){.block-container{padding:1rem .9rem 2rem}.weather-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.weather-temp{font-size:50px}.weather-icon{font-size:62px}.hour-grid{grid-template-columns:repeat(8,70px)}}
+
+[data-testid="stSidebar"][aria-expanded="true"] {width:13rem;min-width:13rem;}
+[data-testid="stSidebar"] [role="radiogroup"] label {border-left:3px solid transparent;transition:background .18s,border-color .18s;}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {border-left-color:#5798F7;background:#253757;}
+[data-testid="stSidebar"] label:focus-within, button:focus-visible {outline:2px solid #9CCBFF;outline-offset:2px;}
+[data-testid="stVerticalBlock"] {gap:1rem;}
+[data-testid="stVerticalBlockBorderWrapper"] {box-shadow:0 4px 16px #0002;}
+.weather-hero :is(.eyebrow,.weather-condition,small) {color:#f0f6ff;}
+.weather-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px;}
+.weather-divider {border-color:#ffffff50;margin:10px 0;}
+.weather-now {margin:8px 0;}
+.weather-temp {font-size:clamp(2rem,4vw,3.8rem);}
+.weather-icon {font-size:clamp(2rem,5vw,4.2rem);}
+.widget {transition:border-color .18s,background .18s;}
+.widget:hover {border-color:#5798F7;background:#222834;}
+.st-key-floating_assistant {position:fixed;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);width:auto!important;z-index:999;}
+.st-key-floating_assistant button {min-height:44px;padding:0 15px;border-radius:999px;background:linear-gradient(145deg,#3575d1,#304fb3);color:#fff;border:1px solid #82b6ff;box-shadow:0 6px 24px #0008;transition:transform .2s,box-shadow .2s;}
+.st-key-floating_assistant button:hover {transform:translateY(-3px);box-shadow:0 7px 22px #5798f755;}
+[data-baseweb="popover"]:has(.st-key-assistant_panel) {max-width:calc(100vw - 24px);}
+.st-key-assistant_panel {width:min(340px,calc(100vw - 64px))!important;max-height:min(55vh,440px);overflow:auto;}
+.st-key-weather_overview {container-type:inline-size;}
+.st-key-weather_overview [data-testid="stHorizontalBlock"] {gap:1rem;align-items:flex-start;}
+.st-key-weather_overview [data-testid="stColumn"] {min-width:0;}
+.st-key-weather_overview [data-testid="stVerticalBlock"] {gap:1rem;}
+.st-key-weather_overview [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .weather-hero) {gap:1.25rem;}
+.st-key-weather_overview .weather-hero {padding:16px;}
+.st-key-weather_overview .weather-grid strong {font-size:.85rem;overflow-wrap:anywhere;}
+.st-key-weather_overview .widget {min-height:0;padding:9px 12px;}
+.st-key-weather_overview .widget .big {margin:3px 0;font-size:1.25rem;}
+.st-key-weather_overview .day-row {grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr) auto;gap:6px;}
+@container (max-width: 920px){
+  .st-key-weather_overview [data-testid="stHorizontalBlock"] {display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;}
+  .st-key-weather_overview [data-testid="stColumn"] {width:100%!important;}
+}
+@media(max-width:600px){
+  .block-container {padding-top:2.75rem;padding-bottom:5rem;}
+  .st-key-topbar [data-testid="stColumn"]:nth-child(3):last-child {grid-column:1/-1;}
+}
+@media(prefers-reduced-motion:reduce){
+  .widget,.st-key-floating_assistant button,[data-testid="stSidebar"] [role="radiogroup"] label {transition:none;}
+  .st-key-floating_assistant button:hover {transform:none;}
+}
+
+.st-key-overview_summary {padding-top:1.5rem;}
+.st-key-pipeline_anomaly_note {padding-top:1.25rem;}

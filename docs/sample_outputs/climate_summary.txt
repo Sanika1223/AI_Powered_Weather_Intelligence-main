@@ -1,0 +1,5 @@
+Mumbai is the warmest of 5 fresh model readings at 30.5°C.
+Bangalore had the highest temperature anomaly in November 2026: +1.02°C versus the 1991–2020 same-month ERA5 normal.
+Bangalore had the largest absolute rainfall deviation in November 2026: -33.2 mm vs its same-month normal.
+Mumbai has the highest fresh CAMS PM2.5 estimate among 5 available cities: 92.0 µg/m³.
+Mumbai Urban Area has the highest reported CO₂ estimate in the common month September 2026: 2.57 Mt CO₂ (Climate TRACE, excluding forestry/land use), +3.2% year-on-year.

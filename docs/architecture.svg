@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="640" viewBox="0 0 1400 640">
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#80a7cd" stroke-width="1.5"/></marker></defs>
+  <rect width="1400" height="640" rx="20" fill="#0d1119"/>
+  <g font-family="Arial,sans-serif" fill="#eef4fc">
+    <text x="44" y="51" font-size="29" font-weight="bold">Weather Intelligence | System architecture</text>
+    <text x="44" y="77" font-size="14" fill="#9aacbf">Live ingestion • point-in-time forecasts • auditable analysis • grounded insights</text>
+    <g font-size="12" font-weight="bold" letter-spacing="1.4" fill="#86a3c2"><text x="44" y="117">SOURCE APIS</text><text x="344" y="117">INGEST &amp; VALIDATE</text><text x="640" y="117">POSTGRESQL</text><text x="1000" y="117">ANALYTICS &amp; DELIVERY</text></g>
+    <g fill="#151d29" stroke="#35465a" stroke-width="1.5">
+      <rect x="44" y="137" width="232" height="100" rx="12"/>
+      <rect x="44" y="255" width="232" height="100" rx="12"/>
+      <rect x="44" y="373" width="232" height="100" rx="12"/>
+      <rect x="344" y="137" width="228" height="336" rx="12"/>
+      <rect x="640" y="137" width="278" height="336" rx="12"/>
+      <rect x="1000" y="137" width="352" height="145" rx="12"/>
+      <rect x="1000" y="298" width="352" height="175" rx="12"/>
+      <rect x="344" y="507" width="574" height="79" rx="12"/>
+      <rect x="1000" y="507" width="352" height="79" rx="12"/>
+    </g>
+    <g font-size="16" font-weight="bold"><text x="60" y="165">Open-Meteo Forecast</text><text x="60" y="283">ERA5 Archive</text><text x="60" y="401">Previous Runs API</text><text x="360" y="169">Python worker</text><text x="656" y="169">Weather facts</text><text x="1018" y="169">Analytics engine</text><text x="1018" y="330">Streamlit dashboard</text><text x="360" y="535">Pipeline health &amp; auditing</text><text x="1018" y="535">Optional Gemini API</text></g>
+    <g font-size="13" fill="#b3c2d4">
+      <text x="60" y="190">Current model readings</text><text x="60" y="211">Hourly / 7-day forecast</text>
+      <text x="60" y="308">Hourly reanalysis</text><text x="60" y="329">Historical reference</text>
+      <text x="60" y="426">24h lead rainfall</text><text x="60" y="447">Historical predictions</text>
+      <text x="360" y="208">APScheduler / retries</text><text x="360" y="239">Plausibility checks</text><text x="360" y="270">Nulls &amp; duplicate audit</text><text x="360" y="301">24-hour aggregation</text><text x="360" y="332">Separate valid/fetched time</text><text x="360" y="363">Transactional inserts</text><text x="360" y="430" fill="#77d4ba">15 independent source jobs</text>
+      <text x="656" y="208">current_weather</text><text x="656" y="239">hourly_forecast</text><text x="656" y="270">daily_forecast</text><text x="656" y="301">historical_daily</text><text x="656" y="332">archived_forecast_daily</text><text x="656" y="363">pipeline_runs</text><text x="656" y="430" fill="#77d4ba">rainfall_verification view</text>
+      <text x="1018" y="197">MAE / RMSE / signed bias</text><text x="1018" y="221">7-day rolling trends</text><text x="1018" y="245">Median / MAD anomaly detection</text>
+      <text x="1018" y="358">9 pages · map · forecast cards</text><text x="1018" y="382">Data-grounded assistant</text><text x="1018" y="406">Executive summary</text><text x="1018" y="430">PDF / CSV reports</text>
+      <text x="360" y="558">Refresh time · rows written · nulls · invalid fields · duplicate audit</text>
+      <text x="1018" y="558">Intent classification only · no generated facts</text>
+    </g>
+    <g stroke="#80a7cd" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M276 187H336"/><path d="M276 305H336"/><path d="M276 423H336"/><path d="M572 305H632"/><path d="M918 211H992"/><path d="M1176 282V290"/><path d="M480 473V499"/><path d="M779 473V499"/><path d="M1176 507V481"/></g>
+  </g>
+</svg>

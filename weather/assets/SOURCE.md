@@ -1,0 +1,1 @@
+The simplified India boundary is bundled from https://github.com/johan/world.geo.json/blob/master/countries/IND.geo.json (Natural Earth-derived public domain geographic vector data). It is used for illustrative city placement, not as an authoritative political boundary. See https://www.naturalearthdata.com/about/terms-of-use/.

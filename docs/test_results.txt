@@ -1,0 +1,45 @@
+test_anomaly_baseline_excludes_target (test_analytics.AnalyticsTests.test_anomaly_baseline_excludes_target) ... ok
+test_errors (test_analytics.AnalyticsTests.test_errors) ... ok
+test_missing_pairs (test_analytics.AnalyticsTests.test_missing_pairs) ... ok
+test_rolling_complete (test_analytics.AnalyticsTests.test_rolling_complete) ... ok
+test_rolling_missing_date (test_analytics.AnalyticsTests.test_rolling_missing_date) ... ok
+test_week_no_missing_days (test_analytics.AnalyticsTests.test_week_no_missing_days) ... ok
+test_duplicate_and_bad_alignment (test_analytics.ValidationTests.test_duplicate_and_bad_alignment) ... ok
+test_partial_day_excluded (test_analytics.ValidationTests.test_partial_day_excluded) ... ok
+test_valid_complete_day (test_analytics.ValidationTests.test_valid_complete_day) ... ok
+test_validation_and_missing (test_analytics.ValidationTests.test_validation_and_missing) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.033s
+
+OK
+
+Live integration: PostgreSQL 16.2; Open-Meteo Forecast, ERA5 archive, and Previous Runs API.
+21 Dec 2026: 15/15 successful source jobs and 1,790 stored records.
+435 matched city-days (2026-09-20 through 2026-12-15).
+All nine Streamlit pages were exercised using AppTest against the populated database.
+Real browser screenshots: overview, forecast accuracy, trends, assistant, pipeline and mobile.
+Optional Gemini integration and Docker Compose were not tested (no Gemini credentials; no Docker daemon).
+
+Final application smoke test:
+PASS: Overview
+PASS: Live Weather
+PASS: Forecast Analytics
+PASS: Weather Trends
+PASS: Anomaly Detection
+PASS: AI Weather Assistant (including an actual question)
+PASS: Reports
+PASS: Data Pipeline Health
+PASS: Settings
+
+# Version 2: Live Climate Impact Intelligence
+Verified 21 December 2026 against the existing PostgreSQL 16.2 weather database.
+Additive migrations retained original weather, forecast, and verification records.
+Live integration: 35/35 successful city/source jobs (25 source jobs including climate/CAMS/TRACE, 5 previous-runs jobs, 5 prediction jobs).
+65665 climate daily reanalysis rows, 5 CAMS model current snapshots, 3450 CO2 inventory rows (including sector details), 15 seasonal model runs, 1350 scenario rows.
+All 19 unit tests passed, including nine additional climate/model tests.
+All ten main dashboard pages and all five Climate Impact sections passed the PostgreSQL-backed Streamlit AppTest smoke test.
+The shared chatbot answered climate anomaly, emissions and seasonal temperature questions using stored data.
+Actual browser captures: overview, live monitoring, climate trends, emissions and future predictions.
+The combined weather/climate PDF and CSV outputs were generated from actual database results.
+Optional Gemini API and Docker Compose deployment are not credential/daemon tested.

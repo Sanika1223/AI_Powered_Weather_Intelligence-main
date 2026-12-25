@@ -1,0 +1,46 @@
+Which city has the greatest temperature anomaly?
+- Bangalore: +1.02°C in November 2026, mean 22.74°C vs normal 21.72°C.
+- Hyderabad: +0.97°C in November 2026, mean 24.57°C vs normal 23.60°C.
+- Pune: +0.66°C in November 2026, mean 23.97°C vs normal 23.31°C.
+- Mumbai: +0.44°C in November 2026, mean 27.27°C vs normal 26.83°C.
+- Nagpur: +0.07°C in November 2026, mean 23.35°C vs normal 23.29°C.
+
+Ranked by absolute deviation. ERA5 reanalysis and same-month 1991–2020 normal; not a causal attribution.
+
+How has rainfall changed this month?
+- Nagpur: 0.0 mm from 2026-12-01 through 2026-12-15, versus 1.8 mm average in the same elapsed days (-1.8 mm).
+- Pune: 0.0 mm from 2026-12-01 through 2026-12-15, versus 4.1 mm average in the same elapsed days (-4.1 mm).
+- Bangalore: 1.4 mm from 2026-12-01 through 2026-12-15, versus 18.8 mm average in the same elapsed days (-17.4 mm).
+- Hyderabad: 0.0 mm from 2026-12-01 through 2026-12-15, versus 2.3 mm average in the same elapsed days (-2.3 mm).
+- Mumbai: 0.0 mm from 2026-12-01 through 2026-12-15, versus 4.7 mm average in the same elapsed days (-4.7 mm).
+
+ERA5 reference may lag six days; baseline uses at least 25 complete years (1991–2020).
+
+What are the predicted temperature trends for Pune?
+- Pune, issued 2026-12-21: 21.92 °C average, +0.92°C vs 1991–2020 daily normal over 30 days (2026-12-22 to 2027-01-20). Held-out MAE 1.04 °C; nominal 80% residual interval attained 87.9% test coverage.
+
+Seasonal regression scenario, not an operational daily forecast or long-term climate projection.
+
+How are carbon emissions changing?
+- Mumbai Urban Area, September 2026: 2.568 Mt CO₂, +3.2% versus the same month last year.
+- Bengaluru Urban Area, September 2026: 1.666 Mt CO₂, +0.5% versus the same month last year.
+- Nagpur Urban Area, September 2026: 1.577 Mt CO₂, -6.8% versus the same month last year.
+- Hyderabad Urban Area, September 2026: 1.309 Mt CO₂, -1.1% versus the same month last year.
+- Pune Urban Area, September 2026: 0.678 Mt CO₂, +0.1% versus the same month last year.
+
+Source: Climate TRACE urban-area modelled monthly inventory, excludes forestry and land use. These are lagged estimates, not live measurements.
+
+Compare the climate indicators of Nagpur and Mumbai.
+- Nagpur: Nov 2026 average 23.4°C, rain 3.6 mm, anomaly 0.07°C; Sep 2026 inventory 1.577 Mt CO₂ estimate; fresh PM2.5 18.3 µg/m³
+- Mumbai: Nov 2026 average 27.3°C, rain 0.8 mm, anomaly 0.44°C; Sep 2026 inventory 2.568 Mt CO₂ estimate; fresh PM2.5 92.0 µg/m³
+
+Different source periods and boundaries are retained; comparison does not establish causation.
+
+What are the most important environmental changes this week?
+- Bangalore: mean temperature -0.11°C and accumulated rain -1.4 mm compared with the previous seven days, week ending 2026-12-15.
+- Hyderabad: mean temperature +0.19°C and accumulated rain +0.0 mm compared with the previous seven days, week ending 2026-12-15.
+- Mumbai: mean temperature -0.89°C and accumulated rain +0.0 mm compared with the previous seven days, week ending 2026-12-15.
+- Nagpur: mean temperature +0.39°C and accumulated rain +0.0 mm compared with the previous seven days, week ending 2026-12-15.
+- Pune: mean temperature +0.14°C and accumulated rain +0.0 mm compared with the previous seven days, week ending 2026-12-15.
+
+Reference dates may lag six days.

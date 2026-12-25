@@ -1,0 +1,4 @@
+Among 5 cities with fresh readings, Mumbai is warmest (30.1°C) and Bangalore coolest (25.3°C).
+Bangalore has the highest current humidity (41%).
+All 5 cities with complete rain records had 0.0 mm in the seven reference days ending 2026-12-15.
+24-hour lead rainfall verification: MAE 0.73 mm, RMSE 2.48 mm, signed bias -0.36 mm over 435 matched city-days (2026-09-20–2026-12-15).
