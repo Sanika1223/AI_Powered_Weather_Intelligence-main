@@ -1,6 +1,7 @@
 import os
 import re
 import shlex
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -66,7 +67,7 @@ except ValueError:
 
 from weather.config import CITIES,now,TZ,REFRESH_MINUTES
 from weather import db,analytics as a
-from weather.ingest import refresh
+from weather.ingest import job, live as ingest_live, refresh
 from weather.assistant import answer
 from weather.reports import report
 from weather.climate_ui import climate_page
@@ -147,6 +148,35 @@ def load():
     except Exception as exc:
         log_database_error("reading stored weather data", exc)
         raise
+
+def cities_needing_live_refresh(current, checked_at):
+    valid_times = pd.to_datetime(current['valid_at'], utc=True, errors='coerce')
+    age = checked_at - valid_times
+    fresh = (
+        age.between(-pd.Timedelta(minutes=15), pd.Timedelta(minutes=30))
+        & (valid_times.dt.tz_convert(TZ).dt.date == checked_at.astimezone(TZ).date())
+    )
+    fresh_cities = set(current.loc[fresh, 'city'])
+    return tuple(city for city in CITIES if city not in fresh_cities)
+
+
+@st.cache_data(ttl=600, show_spinner=False)
+def refresh_live_conditions(cities):
+    # Coordinate with the manual refresh and the optional background worker.
+    with db.connect() as lock:
+        acquired = lock.execute(
+            'SELECT pg_try_advisory_lock(830218) AS acquired'
+        ).fetchone()['acquired']
+        if not acquired:
+            return
+
+        try:
+            with ThreadPoolExecutor(max_workers=len(cities)) as pool:
+                list(pool.map(lambda city: job(city, 'live', ingest_live), cities))
+        finally:
+            lock.execute('SELECT pg_advisory_unlock(830218)')
+            load.clear()
+
 
 def latest(g,city):
     x=g[g.city==city]
@@ -383,6 +413,16 @@ def main():
             "The app owner can review the DATABASE ERROR entry in the server logs."
         )
         return
+    due_cities = cities_needing_live_refresh(data['current'], pd.Timestamp.now(tz='UTC'))
+    if due_cities:
+        try:
+            with st.spinner('Checking for updated weather…'):
+                refresh_live_conditions(due_cities)
+                data = load()
+        except Exception as exc:
+            log_database_error("automatic live weather refresh", exc)
+            st.caption('Live refresh unavailable. Showing the latest stored readings.')
+
     runs=data['runs']; live=runs[(runs.source=='live')&(runs.status.isin(['success','partial']))]
     st.caption(f"● Last live refresh: {a.localtime(live.finished_at.max())+' IST' if len(live) else 'Not started'}   |   Open-Meteo model conditions")
     if len(data['current'])==0:st.warning('No weather records yet. Click Refresh or start the background worker.')
