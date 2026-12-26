@@ -19,11 +19,17 @@ def hero(city,row):
     if row is None:
         st.html(f'<div class="weather-hero"><div class="eyebrow">Current conditions</div><div class="weather-city">{safe(city)}, India</div><div class="weather-temp">—</div><p>No stored readings. Run a data refresh.</p></div>');return
     condition,icon=weather(row.weather_code)
-    age=(pd.Timestamp.now(tz='UTC')-pd.Timestamp(row.valid_at)).total_seconds()/3600
-    status='Fresh model data' if age<=3 else 'Stale • refresh needed'
-    stats=[('Feels like',fmt(row.feels_like,'°C')),('Humidity',fmt(row.humidity,'%',0)),('Wind',f"{fmt(row.wind_speed,' km/h')} {direction(row.wind_direction)}"),('Pressure',fmt(row.pressure,' hPa',0)),('Visibility',fmt(row.visibility/1000,' km') if pd.notna(row.visibility) else '—'),('Cloud cover',fmt(row.cloud_cover,'%',0)),('UV index',fmt(row.uv_index,digits=1)),('Valid time',localtime(row.valid_at,'%H:%M')+' IST')]
+    checked_at = pd.Timestamp.now(tz='UTC')
+    valid_at = pd.to_datetime(row.valid_at, utc=True)
+    age = checked_at - valid_at
+    is_recent = (
+        -pd.Timedelta(minutes=15) <= age <= pd.Timedelta(minutes=30)
+        and valid_at.tz_convert('Asia/Kolkata').date() == checked_at.tz_convert('Asia/Kolkata').date()
+    )
+    status = 'Updated model estimate' if is_recent else 'Older model estimate'
+    stats=[('Feels like',fmt(row.feels_like,'°C')),('Humidity',fmt(row.humidity,'%',0)),('Wind',f"{fmt(row.wind_speed,' km/h')} {direction(row.wind_direction)}"),('Pressure',fmt(row.pressure,' hPa',0)),('Visibility',fmt(row.visibility/1000,' km') if pd.notna(row.visibility) else '—'),('Cloud cover',fmt(row.cloud_cover,'%',0)),('UV index',fmt(row.uv_index,digits=1)),('Model valid time',localtime(row.valid_at,'%d %b, %H:%M')+' IST')]
     stat=''.join(f'<div><small>{safe(a)}</small><strong>{safe(b)}</strong></div>' for a,b in stats)
-    st.html(f'<div class="weather-hero"><div class="eyebrow">Current conditions · {safe(status)}</div><div class="weather-city">{safe(city)}, India</div><div class="weather-now"><div><div class="weather-temp">{safe(fmt(row.temperature,"°",0))}<span style="font-size:30px;color:#B7C8DC">C</span></div><div class="weather-condition">{safe(condition)}</div></div><div class="weather-icon">{icon}</div></div><div class="weather-divider"></div><div class="weather-grid">{stat}</div></div>')
+    st.html(f'<div class="weather-hero"><div class="eyebrow">Open-Meteo · {safe(status)}</div><div class="weather-city">{safe(city)}, India</div><div class="weather-now"><div><div class="weather-temp">{safe(fmt(row.temperature,"°",1))}<span style="font-size:30px;color:#B7C8DC">C</span></div><div class="weather-condition">{safe(condition)}</div></div><div class="weather-icon">{icon}</div></div><div class="weather-divider"></div><div class="weather-grid">{stat}</div></div>')
 def hourly_cards(g):
     if g.empty:st.info('Hourly forecast unavailable.');return
     parts=[]
