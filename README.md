@@ -4,7 +4,7 @@ An end-to-end weather intelligence platform monitoring **Nagpur, Pune, Bangalore
 
 The Streamlit application connects to PostgreSQL; real Open-Meteo API data is ingested automatically. Historical verification uses a fixed 24-hour lead forecast and ERA5 reanalysis, rather than comparing revised forecasts with themselves. No synthetic weather readings or static charts are used in the application. **Version 2 integrates Live Climate Impact Intelligence into the same Streamlit application and PostgreSQL database.**
 
-[Open the live dashboard](https://ai-weather-intelligence.streamlit.app/)
+[Open the live dashboard](https://ai-weather-intelligence-sanika.streamlit.app/)
 
 ## Dashboard experience
 
