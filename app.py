@@ -429,10 +429,26 @@ def main():
             st.session_state.city_search=st.session_state.pop('map_city')
         with search:city=st.selectbox('Search city',list(CITIES),index=1,key='city_search',label_visibility='collapsed')
         with refresh_col:
-            if st.button('↻ Refresh',use_container_width=True):
-                with st.spinner('Refreshing APIs and validating records...'):
+            if st.button(
+                'Refresh data', key='refresh_weather', icon=':material/refresh:',
+                help='Fetch the latest weather and update the dashboard.',
+                use_container_width=True,
+            ):
+                with st.spinner('Refreshing weather data…'):
                     try:
-                        results=refresh();load.clear();st.session_state.last_refresh_result=results
+                        results = refresh()
+                        load.clear()
+                        st.session_state.last_refresh_result = results
+                        fields = (result.split(' | ', 3) for result in results)
+                        statuses = [parts[2] for parts in fields if len(parts) >= 3]
+                        if not statuses:
+                            st.toast('A refresh is already running.')
+                        elif all(status == 'failed' for status in statuses):
+                            st.toast('Refresh failed. Showing the last stored data.')
+                        elif any(status != 'success' for status in statuses):
+                            st.toast('Refresh complete. See the results for data quality details.')
+                        else:
+                            st.toast('Weather data refreshed.')
                     except Exception as exc:
                         log_database_error("manual refresh", exc)
                         st.error("Could not refresh. Check the database and API configuration.")
