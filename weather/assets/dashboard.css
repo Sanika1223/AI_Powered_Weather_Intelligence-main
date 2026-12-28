@@ -104,3 +104,27 @@ div[data-testid="stDataFrame"] {border-radius:10px;overflow:hidden}
 
 .st-key-overview_summary {padding-top:1.5rem;}
 .st-key-pipeline_anomaly_note {padding-top:1.25rem;}
+
+.st-key-refresh_weather button {
+  min-height: 2.65rem;
+  background: linear-gradient(135deg, #254c78, #1B2A3D);
+  border-color: #4376aa;
+  font-weight: 600;
+}
+.st-key-refresh_weather button:hover {
+  background: linear-gradient(135deg, #315d89, #263C55);
+}
+.st-key-refresh_weather button:focus-visible {
+  outline: 2px solid #82c9ff;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .st-key-refresh_weather button {transition: border-color .18s ease, box-shadow .18s ease;}
+  .st-key-refresh_weather button:hover {box-shadow: 0 2px 12px #67b6ff33;}
+  .st-key-refresh_weather button:is(:hover, :focus-visible) [data-testid="stIconMaterial"] {
+    animation: weather-refresh-turn .45s ease-out;
+  }
+  @keyframes weather-refresh-turn {
+    to {transform: rotate(360deg);}
+  }
+}
