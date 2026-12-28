@@ -69,7 +69,7 @@ except ValueError:
 
 from weather.config import CITIES,now,TZ,REFRESH_MINUTES
 from weather import db,analytics as a
-from weather.ingest import job, live as ingest_live, refresh
+from weather.ingest import job, live as ingest_live
 from weather.assistant import answer
 from weather.reports import report
 from weather.climate_ui import climate_page
@@ -174,11 +174,11 @@ def refresh_live_conditions(cities):
             'SELECT pg_try_advisory_lock(830218) AS acquired'
         ).fetchone()['acquired']
         if not acquired:
-            return
+            return ['Refresh already running; try again later.']
 
         try:
             with ThreadPoolExecutor(max_workers=len(cities)) as pool:
-                list(pool.map(lambda city: job(city, 'live', ingest_live), cities))
+                return list(pool.map(lambda city: job(city, 'live', ingest_live), cities))
         finally:
             lock.execute('SELECT pg_advisory_unlock(830218)')
 
@@ -186,9 +186,10 @@ def refresh_live_conditions(cities):
 
 def run_live_refresh(cities):
     try:
-        refresh_live_conditions(cities)
+        return refresh_live_conditions(cities)
     except Exception as exc:
-        log_database_error("automatic live weather refresh", exc)
+        log_database_error("live weather refresh", exc)
+        return None
 
 
 @st.cache_resource(show_spinner=False)
@@ -196,18 +197,19 @@ def live_refresh_worker():
     return ThreadPoolExecutor(max_workers=1), Lock(), {'future': None, 'last_started': None}
 
 
-def queue_live_refresh(cities):
+def queue_live_refresh(cities, *, manual=False):
     executor, guard, state = live_refresh_worker()
     with guard:
         future = state['future']
         if future is not None and not future.done():
-            return
+            return future
         timestamp = monotonic()
         last_started = state['last_started']
-        if last_started is not None and timestamp - last_started < 600:
+        if not manual and last_started is not None and timestamp - last_started < 600:
             return
         state['future'] = executor.submit(run_live_refresh, cities)
         state['last_started'] = timestamp
+        return state['future']
 
 
 def latest(g,city):
@@ -420,38 +422,56 @@ def assistant(data, city):
                 st.markdown(response)
 
 
+@st.fragment(run_every=2 if st.session_state.get('manual_refresh_future') else None)
+def refresh_control():
+    future = st.session_state.get('manual_refresh_future')
+    if future is not None and future.done():
+        results = future.result()
+        del st.session_state.manual_refresh_future
+        if results is None:
+            message = 'Refresh failed. Showing saved data.'
+        else:
+            st.session_state.last_refresh_result = results
+            fields = (result.split(' | ', 3) for result in results)
+            statuses = [parts[2] for parts in fields if len(parts) >= 3]
+            if not statuses:
+                message = 'A refresh is already running.'
+            elif all(status == 'failed' for status in statuses):
+                message = 'Refresh failed. Showing saved data.'
+            elif any(status != 'success' for status in statuses):
+                message = 'Refreshed with data quality notices.'
+            else:
+                message = 'Weather data refreshed.'
+        st.session_state.manual_refresh_message = message
+        load.clear()
+        st.rerun()
+
+    clicked = st.button(
+        'Refresh data', key='refresh_weather', icon=':material/refresh:',
+        help='Update current weather and forecasts for the monitored cities.',
+        use_container_width=True, disabled=future is not None,
+    )
+    if clicked:
+        st.session_state.manual_refresh_future = queue_live_refresh(tuple(CITIES), manual=True)
+        st.rerun()
+    notice = 'Refreshing weather data…' if future is not None else st.session_state.get('manual_refresh_message', '')
+    st.caption(notice or '\u00a0')
+
+
+with st.container(key='topbar'):
+    head, search, refresh_col = st.columns([2.45, 1.05, .72], vertical_alignment='top')
+    with head:
+        st.title(page)
+    if 'map_city' in st.session_state:
+        st.session_state.city_search = st.session_state.pop('map_city')
+    with search:
+        city = st.selectbox('Search city', list(CITIES), index=1, key='city_search', label_visibility='collapsed')
+    with refresh_col:
+        refresh_control()
+
+
 @st.fragment(run_every=60)
 def main():
-    with st.container(key='topbar'):
-        head, search, refresh_col = st.columns([2.45, 1.05, .72], vertical_alignment='center')
-        with head:st.title(page)
-        if 'map_city' in st.session_state:
-            st.session_state.city_search=st.session_state.pop('map_city')
-        with search:city=st.selectbox('Search city',list(CITIES),index=1,key='city_search',label_visibility='collapsed')
-        with refresh_col:
-            if st.button(
-                'Refresh data', key='refresh_weather', icon=':material/refresh:',
-                help='Fetch the latest weather and update the dashboard.',
-                use_container_width=True,
-            ):
-                with st.spinner('Refreshing weather data…'):
-                    try:
-                        results = refresh()
-                        load.clear()
-                        st.session_state.last_refresh_result = results
-                        fields = (result.split(' | ', 3) for result in results)
-                        statuses = [parts[2] for parts in fields if len(parts) >= 3]
-                        if not statuses:
-                            st.toast('A refresh is already running.')
-                        elif all(status == 'failed' for status in statuses):
-                            st.toast('Refresh failed. Showing the last stored data.')
-                        elif any(status != 'success' for status in statuses):
-                            st.toast('Refresh complete. See the results for data quality details.')
-                        else:
-                            st.toast('Weather data refreshed.')
-                    except Exception as exc:
-                        log_database_error("manual refresh", exc)
-                        st.error("Could not refresh. Check the database and API configuration.")
     try:
         with st.spinner('Loading stored weather data…'):data=load()
     except Exception:
