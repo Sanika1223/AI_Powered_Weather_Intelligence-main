@@ -3,6 +3,8 @@ import re
 import shlex
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Lock
+from time import monotonic
 from urllib.parse import unquote, urlsplit
 
 import pandas as pd
@@ -135,14 +137,19 @@ with st.sidebar:
 with st.container(key='mobile_nav'):
     st.selectbox('Navigation',PAGES,key='mobile_nav_selected',on_change=sync_mobile)
 
-@st.cache_data(ttl=60,show_spinner=False)
-def load():
+@st.cache_resource(show_spinner=False)
+def initialize_database():
     try:
         db.init()
     except Exception as exc:
         log_database_error("schema initialization / connection", exc)
         raise
+    return True
 
+
+@st.cache_data(ttl=60, show_spinner=False)
+def load():
+    initialize_database()
     try:
         return db.read_all()
     except Exception as exc:
@@ -160,7 +167,6 @@ def cities_needing_live_refresh(current, checked_at):
     return tuple(city for city in CITIES if city not in fresh_cities)
 
 
-@st.cache_data(ttl=600, show_spinner=False)
 def refresh_live_conditions(cities):
     # Coordinate with the manual refresh and the optional background worker.
     with db.connect() as lock:
@@ -175,7 +181,33 @@ def refresh_live_conditions(cities):
                 list(pool.map(lambda city: job(city, 'live', ingest_live), cities))
         finally:
             lock.execute('SELECT pg_advisory_unlock(830218)')
-            load.clear()
+
+
+
+def run_live_refresh(cities):
+    try:
+        refresh_live_conditions(cities)
+    except Exception as exc:
+        log_database_error("automatic live weather refresh", exc)
+
+
+@st.cache_resource(show_spinner=False)
+def live_refresh_worker():
+    return ThreadPoolExecutor(max_workers=1), Lock(), {'future': None, 'last_started': None}
+
+
+def queue_live_refresh(cities):
+    executor, guard, state = live_refresh_worker()
+    with guard:
+        future = state['future']
+        if future is not None and not future.done():
+            return
+        timestamp = monotonic()
+        last_started = state['last_started']
+        if last_started is not None and timestamp - last_started < 600:
+            return
+        state['future'] = executor.submit(run_live_refresh, cities)
+        state['last_started'] = timestamp
 
 
 def latest(g,city):
@@ -415,13 +447,7 @@ def main():
         return
     due_cities = cities_needing_live_refresh(data['current'], pd.Timestamp.now(tz='UTC'))
     if due_cities:
-        try:
-            with st.spinner('Checking for updated weather…'):
-                refresh_live_conditions(due_cities)
-                data = load()
-        except Exception as exc:
-            log_database_error("automatic live weather refresh", exc)
-            st.caption('Live refresh unavailable. Showing the latest stored readings.')
+        queue_live_refresh(due_cities)
 
     runs=data['runs']; live=runs[(runs.source=='live')&(runs.status.isin(['success','partial']))]
     st.caption(f"● Last live refresh: {a.localtime(live.finished_at.max())+' IST' if len(live) else 'Not started'}   |   Open-Meteo model conditions")
